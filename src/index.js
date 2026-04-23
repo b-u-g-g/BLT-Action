@@ -673,6 +673,9 @@ const run = async () => {
             }
 
             if (shouldAssign) {
+                // Disabled: /assign is now handled by BLT-Pool (OWASP-BLT/BLT#6105).
+                // TODO: re-enable here once BLT-Action adopts pool-style architecture.
+                return;
                 try {
                     // Check if this is a PR context (either PR comment or PR review comment)
                     const isPRContext = (issue && issue.pull_request) || (!issue && pull_request);
